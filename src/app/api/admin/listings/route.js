@@ -9,7 +9,6 @@ import { cookies } from "next/headers";
 
 export async function GET(req) {
  const token = cookies().get("adminToken")?.value;
-   console.log(token)
   if (!verifyAdminToken(token))
     return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
   await connectDB();

@@ -8,6 +8,6 @@ export async function connectDB() {
       throw new Error("DB_URL is not set. Add it to your .env file.");
     }
     await mongoose.connect(MONGO_URI);
-    console.log("Connected to MongoDB");
+
   }
 }

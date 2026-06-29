@@ -21,7 +21,7 @@ const MenuCard = ({ item }) => {
 
   // Safe Extraction: JSON data se 'image' array read karna
   const displayImage = Array.isArray(item.images) ? item.images[0] : item.images;
-   console.log(displayImage)
+
 
   // Dynamic Page routing point match karne ke liye (id agar standard MongoDB se alag string hai)
   const productRouteId = item.id || item._id;

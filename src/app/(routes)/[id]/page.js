@@ -35,7 +35,6 @@ export default function ProductDetailsPage() {
         const res = await fetch(`/api/productdetails/${id}`);
         if (!res.ok) throw new Error("Product not found");
         const data = await res.json();
-        console.log(data);
         setItem(data);
         if (data.price) {
           setSelectedSize(Object.keys(data.price)[0]);

@@ -6,7 +6,6 @@ export async function GET(request, { params }) {
     await connectDB();
     // Next.js App Router me params ko await karna standard hai
         const { id } = await params;
-    console.log(id);
     const menuItem = await NewListing.findById(id);
 
     if (!menuItem) {
@@ -31,7 +30,7 @@ export async function POST(request, { params }) {
   try {
     await dbConnect();
     const { id } = await params;
-    console.log(id);
+ 
     
     // Request body se data nikalna
     const { name, rating, comment } = await request.json();

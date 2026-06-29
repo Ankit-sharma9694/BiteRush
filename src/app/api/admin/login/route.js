@@ -14,6 +14,5 @@ export async function POST(req) {
 
   // Sign a special admin token
   const token =LoginAdminToken(password);
-  console.log(token);
   return NextResponse.json({ success: true, token });
 }

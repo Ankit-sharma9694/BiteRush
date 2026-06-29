@@ -7,7 +7,7 @@ export async function POST(req) {
   try {
     // FIX: Front-end se aane wali exact keys ko destructure kiya
     const { username, orderData, orderDate, paymentId } = await req.json();
-    console.log("Incoming Order:", username, orderData, orderDate, paymentId);
+   
 
     // Validation checks matching the new variables
     if (!username || !Array.isArray(orderData) || orderData.length === 0) {

@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import ListingsTab from "@/components/ListingTab/page";
-import PaymentsTab from "@/components/PaymentTab/page";
 import RatingsTab from "@/components/RatingTab/page";
 import NewListingForm from "@/components/newlistingform/page";
 import { getClientCookie } from "@/lib/cookies/cookies";
@@ -20,12 +19,8 @@ const AdminDashboard = () => {
   try {
     const headers = { Authorization: `Bearer ${token}` };
     const listRes = await fetch("/api/admin/listings", { headers });
-    // const payRes = await fetch("/api/admin/payments", { headers });
     const listData = await listRes.json();
-     console.log(listData)
     if (listData.success) setListings(listData.Listings ?? []);
-    // if (payData.success)  setPayments(payData.t ?? []);
-    console.log(listData.Listings);
   } catch (err) {
     console.error("Failed to fetch:", err);
   } finally {
@@ -111,7 +106,7 @@ const AdminDashboard = () => {
               {activeTab === "listings" && showNewForm && (
                 <NewListingForm onSave={handleListingSaved} onCancel={() => setShowNewForm(false)} />
               )}
-              {/* {activeTab === "payments" && <PaymentsTab payments={payments} />} */}
+           
               {activeTab === "ratings"  && <RatingsTab  listings={listings} />}
             </>
           )}
