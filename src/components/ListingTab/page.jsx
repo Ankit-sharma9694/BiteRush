@@ -3,8 +3,9 @@ import Badge from "../Bage/page";
 import StatCard from "../StatCard/page";
 import { useState } from "react";
 
-const ListingsTab = ({ listings = [], onNew }) => {
+const ListingsTab = ({ listings = [], onNew, onDelete }) => {
   const [lightbox, setLightbox] = useState(null); // { images, index }
+  const [deletingId, setDeletingId] = useState(null); // tracks row being deleted (for spinner/disable)
 
   const validListings = listings.filter(l => l && l.price);
   const avgPrice = validListings.length
@@ -13,6 +14,19 @@ const ListingsTab = ({ listings = [], onNew }) => {
 
   const openLightbox = (images, index = 0) => setLightbox({ images, index });
   const closeLightbox = () => setLightbox(null);
+
+  const handleDelete = async (listing) => {
+    if (!window.confirm(`Delete "${listing.name}"? This can't be undone.`)) return;
+    try {
+      setDeletingId(listing._id);
+      await onDelete(listing._id); // parent calls the API + updates state
+    } catch (err) {
+      console.error("Failed to delete listing:", err);
+      alert("Failed to delete listing. Please try again.");
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   return (
     <div>
@@ -75,7 +89,7 @@ const ListingsTab = ({ listings = [], onNew }) => {
             <table className="w-full border-collapse">
               <thead>
                 <tr className="border-b border-flour/10">
-                  {["Image", "Product", "Restaurant", "Category", "Type", "Small", "Medium", "Large", "Rating"].map(h => (
+                  {["Image", "Product", "Restaurant", "Category", "Type", "Small", "Medium", "Large", "Rating", "Actions"].map(h => (
                     <th key={h} className="px-3 py-2.5 text-left text-[10px] uppercase tracking-widest text-flour-dim font-medium whitespace-nowrap">{h}</th>
                   ))}
                 </tr>
@@ -110,6 +124,15 @@ const ListingsTab = ({ listings = [], onNew }) => {
                     <td className="px-3 py-3 font-mono text-xs text-flour-dim">{l.price?.medium ? `₹${l.price.medium}` : "—"}</td>
                     <td className="px-3 py-3 font-mono text-xs text-flour">  {l.price?.large  ? `₹${l.price.large}`  : "—"}</td>
                     <td className="px-3 py-3"><Stars value={l.rating ?? 0} /></td>
+                    <td className="px-3 py-3">
+                      <button
+                        onClick={() => handleDelete(l)}
+                        disabled={deletingId === l._id}
+                        className="text-[11px] px-2.5 py-1 rounded-ticket border border-tomato/40 text-tomato hover:bg-tomato/10 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                      >
+                        {deletingId === l._id ? "Deleting…" : "Delete"}
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>

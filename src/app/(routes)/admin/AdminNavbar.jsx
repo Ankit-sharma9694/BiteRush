@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import { deleteClientCookie, getClientCookie } from "@/lib/cookies/cookies";
-import { LayoutDashboard, Pizza, ClipboardCheck, Plus, LogOut } from "lucide-react";
 
 // ── Nav links defined here so both desktop & mobile can use them ──────────────
 
@@ -67,7 +66,6 @@ const AdminNavbar = () => {
               className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-flour-dim hover:text-tomato border border-flour/10 hover:border-tomato/30 rounded-ticket transition-all group"
               aria-label="Log out"
             >
-              <LogOut size={13} className="group-hover:translate-x-0.5 transition-transform" />
               <span className="hidden sm:inline">Logout</span>
             </button>
           )}

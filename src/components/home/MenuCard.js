@@ -26,8 +26,17 @@ const MenuCard = ({ item }) => {
   // Dynamic Page routing point match karne ke liye (id agar standard MongoDB se alag string hai)
   const productRouteId = item.id || item._id;
 
-  const rating = item.rating || 0;
-  const numReviews = item.numReviews || 0;
+  // Ratings come from the rating array: [{ username, stars, review }]
+  // Filter out any malformed/legacy entries missing required fields
+  const reviews = Array.isArray(item.rating)
+    ? item.rating.filter((r) => r && r.username && typeof r.stars === "number")
+    : [];
+
+  const numReviews = reviews.length;
+  const avgRating =
+    numReviews > 0
+      ? reviews.reduce((sum, r) => sum + r.stars, 0) / numReviews
+      : 0;
 
   const handleAddToCart = () => {
     const existing = cartItems.find(
@@ -94,7 +103,7 @@ const MenuCard = ({ item }) => {
             <div className="flex items-center gap-1 bg-char-deep/60 px-2 py-0.5 rounded-md border border-flour/10 shrink-0">
               <span className="text-mozzarella font-mono text-xs font-bold">★</span>
               <span className="text-flour text-xs font-semibold">
-                {rating > 0 ? rating.toFixed(1) : "N/A"}
+                {numReviews > 0 ? avgRating.toFixed(1) : "N/A"}
               </span>
               {numReviews > 0 && (
                 <span className="text-[10px] text-flour-dim">({numReviews})</span>

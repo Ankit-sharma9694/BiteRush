@@ -16,13 +16,11 @@ export default function ProductDetailsPage() {
   // States for Item Data
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
-  
+
   // Interactive UI States
   const [activeImgIndex, setActiveImgIndex] = useState(0);
   const [selectedSize, setSelectedSize] = useState("");
   const [qty, setQty] = useState(1);
-  const [reviewComment, setReviewComment] = useState("");
-  const [userRating, setUserRating] = useState(5);
 
   // LIGHTBOX MODAL STATES (For full screen image view)
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -69,6 +67,18 @@ export default function ProductDetailsPage() {
   const images = Array.isArray(item.images) ? item.images : [item.images];
   const sizes = item.price ? Object.keys(item.price) : [];
   const currentPrice = item.price ? parseInt(item.price[selectedSize], 10) : 0;
+
+  // Reviews come from the rating array: [{ username, stars, review }]
+  // Filter out any malformed/legacy entries missing required fields
+  const reviews = Array.isArray(item.rating)
+    ? item.rating.filter((r) => r && r.username && typeof r.stars === "number")
+    : [];
+
+  const reviewCount = reviews.length;
+  const avgRating =
+    reviewCount > 0
+      ? (reviews.reduce((sum, r) => sum + r.stars, 0) / reviewCount).toFixed(1)
+      : "N/A";
 
   // Open Lightbox from specific index
   const openImageModal = (index) => {
@@ -117,7 +127,7 @@ export default function ProductDetailsPage() {
   return (
     <div className="min-h-screen bg-[#120f0e] text-flour px-4 py-8 md:py-16">
       <div className="container mx-auto max-w-6xl">
-        
+
         {/* Back Button */}
         <Button
           onClick={() => router.back()}
@@ -128,11 +138,11 @@ export default function ProductDetailsPage() {
 
         {/* Main Grid: Product Visuals & Meta */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 bg-char-deep/30 p-6 md:p-8 rounded-ticket border border-flour/5 shadow-2xl backdrop-blur-md">
-          
+
           {/* Left Side: Dynamic Image Array Gallery */}
           <div className="flex flex-col gap-4">
             {/* Main Image Container (Clickable) */}
-            <div 
+            <div
               onClick={() => openImageModal(activeImgIndex)}
               className="relative h-[300px] sm:h-[400px] w-full rounded-ticket overflow-hidden border border-flour/10 shadow-lg cursor-zoom-in group"
             >
@@ -153,7 +163,7 @@ export default function ProductDetailsPage() {
                 className="absolute top-4 right-4 bg-char-deep/90 px-3 py-1 text-xs scale-110 backdrop-blur-sm shadow-md"
               />
             </div>
-            
+
             {/* Thumbnail Row always visible */}
             <div className="flex gap-3 overflow-x-auto py-2 menu-scroll">
               {images.map((imgUrl, idx) => (
@@ -161,7 +171,6 @@ export default function ProductDetailsPage() {
                   key={idx}
                   onClick={() => {
                     setActiveImgIndex(idx);
-                    // Single click par main item image switch hoga, double click ya option click modal khol sakta hai
                   }}
                   className={`relative h-20 w-20 rounded-md overflow-hidden border-2 flex-shrink-0 transition-all ${
                     idx === activeImgIndex ? "border-tomato scale-95 shadow-md" : "border-flour/10 hover:border-flour/30"
@@ -180,14 +189,14 @@ export default function ProductDetailsPage() {
                 <h1 className="font-display text-3xl md:text-4xl tracking-wide text-flour">
                   {item.name}
                 </h1>
-                
-                {/* Global Avg Rating Star Badge */}
+
+                {/* Global Avg Rating Star Badge - derived from rating[] */}
                 <div className="flex items-center gap-1.5 bg-char-deep px-3 py-1 rounded-ticket border border-flour/10 shrink-0 shadow-inner">
                   <span className="text-mozzarella text-sm">★</span>
                   <span className="font-mono text-sm font-bold text-flour">
-                    {item.rating ? item.rating.toFixed(1) : "N/A"}
+                    {avgRating}
                   </span>
-                  <span className="text-xs text-flour-dim">({item.numReviews || 0})</span>
+                  <span className="text-xs text-flour-dim">({reviewCount})</span>
                 </div>
               </div>
 
@@ -243,7 +252,7 @@ export default function ProductDetailsPage() {
                 </span>
               </div>
               <Button onClick={handleAddToCart} className="px-6 py-3 text-sm font-bold tracking-wide">
-                ADD TO  CART
+                ADD TO CART
               </Button>
             </div>
 
@@ -251,65 +260,49 @@ export default function ProductDetailsPage() {
         </div>
 
         {/* Reviews Section */}
-        <div className="mt-12 bg-char-deep/20 border border-flour/5 rounded-ticket p-6 md:p-8">
-          <h2 className="font-display text-2xl tracking-wide text-flour mb-6">
-            Guest Reviews & Experiences
-          </h2>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-1 bg-char-deep/40 p-4 rounded-ticket border border-flour/10 flex flex-col gap-4">
-              <h3 className="font-display text-lg text-flour-dim">Write a Review</h3>
-              <div>
-                <label className="block text-xs font-mono text-flour-dim mb-1">YOUR RATING</label>
-                <select 
-                  value={userRating}
-                  onChange={(e) => setUserRating(Number(e.target.value))}
-                  className="w-full bg-char-deep border border-flour/20 rounded-ticket p-2 text-sm text-mozzarella"
-                >
-                  <option value="5" className="text-mozzarella">⭐⭐⭐⭐⭐ (5/5 Excellence)</option>
-                  <option value="4" className="text-mozzarella">⭐⭐⭐⭐ (4/5 Very Good)</option>
-                  <option value="3" className="text-mozzarella">⭐⭐⭐ (3/5 Average)</option>
-                  <option value="2" className="text-mozzarella">⭐⭐ (2/5 Poor)</option>
-                  <option value="1" className="text-mozzarella">⭐ (1/5 Disappointing)</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-mono text-flour-dim mb-1">COMMENTS</label>
-                <textarea
-                  rows="4"
-                  value={reviewComment}
-                  onChange={(e) => setReviewComment(e.target.value)}
-                  placeholder="Share your experience about this wood-fired artisan delicacy..."
-                  className="w-full bg-char-deep border border-flour/20 rounded-ticket p-3 text-sm text-flour placeholder-flour-dim/40 focus:outline-none focus:border-tomato focus:ring-1 focus:ring-tomato/30"
-                />
-              </div>
-              <Button className="w-full py-2 text-xs font-mono tracking-wider">
-                SUBMIT FEEDBACK
-              </Button>
-            </div>
-
-            <div className="lg:col-span-2 flex flex-col gap-4 max-h-[400px] overflow-y-auto menu-scroll pr-2">
-              {item.reviews && item.reviews.length > 0 ? (
-                item.reviews.map((rev) => (
-                  <div key={rev._id} className="bg-[#181412] p-4 rounded-ticket border border-flour/5 shadow-md">
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="text-sm font-semibold text-flour font-display">{rev.name || "Verified Guest"}</span>
-                      <span className="text-xs font-mono text-mozzarella bg-char-deep px-2 py-0.5 rounded border border-flour/5">
-                        {"★".repeat(rev.rating)}
-                      </span>
-                    </div>
-                    <p className="text-xs text-flour-dim leading-relaxed">
-                      {rev.comment}
-                    </p>
-                  </div>
-                ))
-              ) : (
-                <div className="text-center py-12 text-flour-dim text-sm italic border border-dashed border-flour/10 rounded-ticket">
-                  No reviews posted yet. Be the first artisan guest to share feedback!
-                </div>
-              )}
+        <div className="mt-10 bg-char-deep/30 p-6 md:p-8 rounded-ticket border border-flour/5 shadow-2xl backdrop-blur-md">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="font-display text-2xl text-flour tracking-wide">
+              Customer Reviews
+            </h2>
+            <div className="flex items-center gap-1.5 bg-char-deep px-3 py-1 rounded-ticket border border-flour/10 shadow-inner">
+              <span className="text-mozzarella text-sm">★</span>
+              <span className="font-mono text-sm font-bold text-flour">{avgRating}</span>
+              <span className="text-xs text-flour-dim">({reviewCount} review{reviewCount !== 1 ? "s" : ""})</span>
             </div>
           </div>
+
+          {reviewCount === 0 ? (
+            <p className="text-sm text-flour-dim">
+              No reviews yet. Be the first to rate this pizza!
+            </p>
+          ) : (
+            <div className="flex flex-col gap-4">
+              {reviews.map((r, idx) => (
+                <div
+                  key={r._id || idx}
+                  className="p-4 rounded-ticket border border-flour/10 bg-char-deep/40"
+                >
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="font-mono text-sm font-bold text-flour">
+                      {r.username}
+                    </span>
+                    <span className="text-mozzarella text-sm">
+                      {"★".repeat(r.stars)}
+                      <span className="text-flour/20">
+                        {"★".repeat(5 - r.stars)}
+                      </span>
+                    </span>
+                  </div>
+                  {r.review && (
+                    <p className="text-sm text-flour-dim leading-relaxed mt-1">
+                      {r.review}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
       </div>
@@ -318,12 +311,12 @@ export default function ProductDetailsPage() {
       {/* FULL SCREEN ARTISAN LIGHTBOX MODAL (Centered, Blur Background, Navigable) */}
       {/* ========================================================================= */}
       {isModalOpen && (
-        <div 
+        <div
           onClick={() => setIsModalOpen(false)}
           className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex flex-col justify-center items-center transition-all duration-300 animate-fadeIn"
         >
           {/* Close Action Button */}
-          <button 
+          <button
             onClick={() => setIsModalOpen(false)}
             className="absolute top-6 right-6 text-flour-dim hover:text-tomato font-mono text-lg bg-char-deep/60 h-10 w-10 rounded-full border border-flour/10 flex items-center justify-center transition-colors shadow-lg z-50"
             aria-label="Close modal"
@@ -333,7 +326,7 @@ export default function ProductDetailsPage() {
 
           {/* Core Slider Element Container */}
           <div className="relative w-[90vw] md:w-[70vw] max-w-4xl h-[60vh] md:h-[75vh] flex items-center justify-center">
-            
+
             {/* Previous Control Button (Only shows if array has multiple items) */}
             {images.length > 1 && (
               <button
@@ -351,7 +344,7 @@ export default function ProductDetailsPage() {
                 alt={`Artisan Fullview - ${modalImgIndex + 1}`}
                 fill
                 priority
-                className="object-contain p-2" // Contain lagaya taaki image corners screen par cut na ho
+                className="object-contain p-2"
               />
             </div>
 
@@ -371,10 +364,10 @@ export default function ProductDetailsPage() {
             <p className="font-mono text-xs text-flour-dim tracking-widest bg-char-deep/80 px-3 py-1 rounded-full border border-flour/5">
               IMAGE {modalImgIndex + 1} OF {images.length}
             </p>
-            
+
             <div className="flex gap-2">
               {images.map((_, idx) => (
-                <span 
+                <span
                   key={idx}
                   onClick={() => setModalImgIndex(idx)}
                   className={`h-2 rounded-full transition-all cursor-pointer ${

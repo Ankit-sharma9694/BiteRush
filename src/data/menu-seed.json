@@ -1,222 +1,35 @@
 [
-  {
-    "id": "1",
-    "name": "MARGHERITA",
-    "category": "Pizza",
-    "foodType": "Veg",
-    "price": {
-      "regular": "69",
-      "medium": "159",
-      "large": "219"
-    },
-    "description": "A hugely popular margherita, with a deliciously tangy single cheese topping",
-    "img": [
-      "https://www.dominos.co.in/files/items/Double_Cheese_Margherita.jpg"
-    ],
-    "rating": 5
-  },
-  {
-    "id": "2",
-    "name": "CHICKEN DOMINATOR",
-    "category": "Pizza",
-    "foodType": "Non-Veg",
-    "price": {
-      "regular": "69",
-      "medium": "159",
-      "large": "219"
-    },
-    "description": "Treat your taste buds with Double Pepper Barbecue Chicken, Peri-Peri Chicken, Chicken Tikka & Grilled Chicken Rashers",
-    "img": [
-      "https://www.dominos.co.in/files/items/MicrosoftTeams-image_(11).png"
-    ],
-    "rating": 5
-  },
-  {
-    "id": "3",
-    "name": "NON VEG SUPREME",
-    "category": "Pizza",
-    "foodType": "Non-Veg",
-    "price": {
-      "regular": "69",
-      "medium": "159",
-      "large": "219"
-    },
-    "description": "Bite into supreme delight of Black Olives, Onions, Grilled Mushrooms, Pepper BBQ Chicken, Peri-Peri Chicken, Grilled Chicken Rashers",
-    "img": [
-      "https://www.dominos.co.in/files/items/MicrosoftTeams-image_(13).png"
-    ],
-    "rating": 5
-  },
-  {
-    "id": "4",
-    "name": "CHICKEN PEPPERONI",
-    "category": "Pizza",
-    "foodType": "Non-Veg",
-    "price": {
-      "regular": "69",
-      "medium": "159",
-      "large": "219"
-    },
-    "description": "A classic American taste! Relish the delectable flavor of Chicken Pepperoni, topped with extra cheese",
-    "img": [
-      "https://www.dominos.co.in/files/items/MicrosoftTeams-image_(20).png"
-    ],
-    "rating": 5
-  },
-  {
-    "id": "5",
-    "name": "CHICKEN SAUSAGE",
-    "category": "Pizza",
-    "foodType": "Non-Veg",
-    "price": {
-      "regular": "69",
-      "medium": "159",
-      "large": "219"
-    },
-    "description": "Chicken Sausage & Cheese",
-    "img": [
-      "https://www.dominos.co.in/files/items/MicrosoftTeams-image_(17).png"
-    ],
-    "rating": 5
-  },
-  {
-    "id": "6",
-    "name": "Pepper Barbecue",
-    "category": "Pizza",
-    "foodType": "Non-Veg",
-    "price": {
-      "regular": "69",
-      "medium": "159",
-      "large": "219"
-    },
-    "description": "Pepper Barbecue Chicken | Onion",
-    "img": [
-      "https://www.dominos.co.in/files/items/Pepper_Barbeque_&_Onion.jpg"
-    ],
-    "rating": 5
-  },
-  {
-    "id": "7",
-    "name": "FARM HOUSE",
-    "category": "Pizza",
-    "foodType": "Veg",
-    "price": {
-      "regular": "69",
-      "medium": "159",
-      "large": "219"
-    },
-    "description": "A pizza that goes ballistic on veggies! Check out this mouth watering overload of crunchy, crisp capsicum, succulent mushrooms and fresh tomatoes",
-    "img": [
-      "https://www.dominos.co.in/files/items/Farmhouse.jpg"
-    ],
-    "rating": 5
-  },
-  {
-    "id": "8",
-    "name": "PEPPY PANEER",
-    "category": "Pizza",
-    "foodType": "Veg",
-    "price": {
-      "regular": "69",
-      "medium": "159",
-      "large": "219"
-    },
-    "description": "Chunky paneer with crisp capsicum and spicy red pepper - quite a mouthful!",
-    "img": [
-      "https://www.dominos.co.in/files/items/Peppy_Paneer.jpg"
-    ],
-    "rating": 5
-  },
-  {
-    "id": "9",
-    "name": "MEXICAN GREEN WAVE",
-    "category": "Pizza",
-    "foodType": "Veg",
-    "price": {
-      "regular": "69",
-      "medium": "159",
-      "large": "219"
-    },
-    "description": "A pizza loaded with crunchy onions, crisp capsicum, juicy tomatoes and jalapeno with a liberal sprinkling of exotic Mexican herbs.",
-    "img": [
-      "https://www.dominos.co.in/files/items/Mexican_Green_Wave.jpg"
-    ],
-    "rating": 5
-  },
-  {
-    "id": "10",
-    "name": "VEGGIE PARADISE",
-    "category": "Pizza",
-    "foodType": "Veg",
-    "price": {
-      "regular": "69",
-      "medium": "159",
-      "large": "219"
-    },
-    "description": "Goldern Corn, Black Olives, Capsicum & Red Paprika",
-    "img": [
-      "https://www.dominos.co.in/files/items/Digital_Veggie_Paradise_olo_266x265.jpg"
-    ],
-    "rating": 5
-  },
-  {
-    "id": "11",
-    "name": "STUFFED GARLIC BREAD",
-    "category": "SIDES & BEVERAGES",
-    "foodType": "Veg",
-    "price": {
-      "single": "40",
-      "double": "72"
-    },
-    "description": "Freshly Baked Garlic Bread stuffed with mozzarella cheese, sweet corns & tangy and spicy jalapeños",
-    "img": [
-      "https://www.dominos.co.in/files/items/stuffed-garlic-breadstick_1346070564.webp"
-    ],
-    "rating": 5
-  },
-  {
-    "id": "12",
-    "name": "TACO MEXICANA VEG",
-    "category": "SIDES & BEVERAGES",
-    "foodType": "Veg",
-    "price": {
-      "single": "40",
-      "double": "72"
-    },
-    "description": "A crispy flaky wrap filled with Mexican Arancini Bean Patty rolled over a creamy Harissa Sauce.",
-    "img": [
-      "https://www.dominos.co.in/files/items/Main_Menu-VG.jpg"
-    ],
-    "rating": 5
-  },
-  {
-    "id": "13",
-    "name": "TACO MEXICANA NON VEG",
-    "category": "SIDES & BEVERAGES",
-    "foodType": "Non-Veg",
-    "price": {
-      "single": "40",
-      "double": "72"
-    },
-    "description": "A crispy flaky wrap filled with Hot and Smoky Chicken Patty rolled over a creamy Harissa Sauce.",
-    "img": [
-      "https://www.dominos.co.in/files/items/Main_Menu-NVG.jpg"
-    ],
-    "rating": 5
-  },
-  {
-    "id": "14",
-    "name": "GARLIC BREADSTICKS",
-    "category": "SIDES & BEVERAGES",
-    "foodType": "Veg",
-    "price": {
-      "single": "40",
-      "double": "72"
-    },
-    "description": "The endearing tang of garlic in breadstics baked to perfection.",
-    "img": [
-      "https://www.dominos.co.in/files/items/garlic-bread.webp"
-    ],
-    "rating": 5
-  }
+  { "restaurantName": "PizaViza", "sellerName": "Priya Sharma", "name": "Margherita Pizza", "category": "Pizza", "foodType": "Veg", "description": "Classic cheese pizza with fresh basil and tomato sauce.", "price": { "small": 149, "medium": 249, "large": 349 }, "images": ["https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=600", "https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=600", "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600", "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600"] },
+  { "restaurantName": "PizaViza", "sellerName": "Priya Sharma", "name": "Farmhouse Pizza", "category": "Pizza", "foodType": "Veg", "description": "Loaded with capsicum, onion, tomato, and mushroom.", "price": { "small": 179, "medium": 299, "large": 399 }, "images": ["https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=600", "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=600", "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600", "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"] },
+  { "restaurantName": "PizaViza", "sellerName": "Priya Sharma", "name": "Chicken Tikka Pizza", "category": "Pizza", "foodType": "Non-Veg", "description": "Spicy chicken tikka chunks with onion and cheese.", "price": { "small": 219, "medium": 349, "large": 449 }, "images": ["https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600", "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=600", "https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=600", "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"] },
+  { "restaurantName": "PizaViza", "sellerName": "Priya Sharma", "name": "Pepperoni Pizza", "category": "Pizza", "foodType": "Non-Veg", "description": "Classic pepperoni loaded with mozzarella cheese.", "price": { "small": 229, "medium": 369, "large": 469 }, "images": ["https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600", "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600", "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=600", "https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=600"] },
+  { "restaurantName": "Sunil Sharma's Kitchen", "sellerName": "Sunil Sharma", "name": "Paneer Tikka Pizza", "category": "Pizza", "foodType": "Veg", "description": "Grilled paneer cubes with bell peppers and onion.", "price": { "small": 199, "medium": 329, "large": 429 }, "images": ["https://images.unsplash.com/photo-1548369937-47519962c11a?w=600", "https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=600", "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=600", "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"] },
+  { "restaurantName": "Sunil Sharma's Kitchen", "sellerName": "Sunil Sharma", "name": "Alfredo Pasta", "category": "Pasta", "foodType": "Veg", "description": "Creamy white sauce pasta with herbs and parmesan.", "price": { "small": 159, "medium": 259, "large": 339 }, "images": ["https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=600", "https://images.unsplash.com/photo-1608219994488-cc0269dfef3b?w=600", "https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?w=600", "https://images.unsplash.com/photo-1673545524413-a205e9e51663?w=600"] },
+  { "restaurantName": "Sunil Sharma's Kitchen", "sellerName": "Sunil Sharma", "name": "Arrabbiata Pasta", "category": "Pasta", "foodType": "Veg", "description": "Spicy tomato-based pasta with garlic and chili flakes.", "price": { "small": 149, "medium": 239, "large": 319 }, "images": ["https://images.unsplash.com/photo-1608219994488-cc0269dfef3b?w=600", "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=600", "https://images.unsplash.com/photo-1673545524413-a205e9e51663?w=600", "https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?w=600"] },
+  { "restaurantName": "Sunil Sharma's Kitchen", "sellerName": "Sunil Sharma", "name": "Chicken Alfredo Pasta", "category": "Pasta", "foodType": "Non-Veg", "description": "Creamy alfredo pasta with grilled chicken strips.", "price": { "small": 199, "medium": 299, "large": 389 }, "images": ["https://images.unsplash.com/photo-1673545524413-a205e9e51663?w=600", "https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?w=600", "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=600", "https://images.unsplash.com/photo-1608219994488-cc0269dfef3b?w=600"] },
+  { "restaurantName": "Sunil Sharma's Kitchen", "sellerName": "Sunil Sharma", "name": "Chicken Bolognese", "category": "Pasta", "foodType": "Non-Veg", "description": "Minced chicken in rich tomato and herb sauce.", "price": { "small": 209, "medium": 319, "large": 409 }, "images": ["https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?w=600", "https://images.unsplash.com/photo-1673545524413-a205e9e51663?w=600", "https://images.unsplash.com/photo-1608219994488-cc0269dfef3b?w=600", "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=600"] },
+  { "restaurantName": "The Grill House", "sellerName": "Amit Verma", "name": "Classic Veg Burger", "category": "Burgers", "foodType": "Veg", "description": "Crispy veggie patty with lettuce, tomato, and mayo.", "price": { "small": 99, "medium": 149, "large": 199 }, "images": ["https://images.unsplash.com/photo-1550317138-10000687a72b?w=600", "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600", "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600", "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"] },
+  { "restaurantName": "The Grill House", "sellerName": "Amit Verma", "name": "Paneer Cheese Burger", "category": "Burgers", "foodType": "Veg", "description": "Grilled paneer patty topped with melted cheese.", "price": { "small": 119, "medium": 169, "large": 219 }, "images": ["https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600", "https://images.unsplash.com/photo-1550317138-10000687a72b?w=600", "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600", "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600"] },
+  { "restaurantName": "The Grill House", "sellerName": "Amit Verma", "name": "Chicken Zinger Burger", "category": "Burgers", "foodType": "Non-Veg", "description": "Crispy fried chicken fillet with spicy mayo.", "price": { "small": 149, "medium": 199, "large": 259 }, "images": ["https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600", "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=600", "https://images.unsplash.com/photo-1550317138-10000687a72b?w=600", "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600"] },
+  { "restaurantName": "The Grill House", "sellerName": "Amit Verma", "name": "Mutton Seekh Burger", "category": "Burgers", "foodType": "Non-Veg", "description": "Spiced mutton seekh patty with mint chutney.", "price": { "small": 179, "medium": 239, "large": 299 }, "images": ["https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=600", "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600", "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600", "https://images.unsplash.com/photo-1550317138-10000687a72b?w=600"] },
+  { "restaurantName": "Spice Route", "sellerName": "Kavita Rao", "name": "Paneer Butter Masala", "category": "Main Course", "foodType": "Veg", "description": "Rich, creamy paneer curry in a tomato-butter gravy.", "price": { "small": 189, "medium": 289, "large": 379 }, "images": ["https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600", "https://images.unsplash.com/photo-1626777553635-be0d0d63cef7?w=600", "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=600", "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600"] },
+  { "restaurantName": "Spice Route", "sellerName": "Kavita Rao", "name": "Dal Makhani", "category": "Main Course", "foodType": "Veg", "description": "Slow-cooked black lentils in butter and cream.", "price": { "small": 149, "medium": 229, "large": 299 }, "images": ["https://images.unsplash.com/photo-1626777553635-be0d0d63cef7?w=600", "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600", "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600", "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=600"] },
+  { "restaurantName": "Spice Route", "sellerName": "Kavita Rao", "name": "Butter Chicken", "category": "Main Course", "foodType": "Non-Veg", "description": "Tender chicken in a creamy tomato-butter gravy.", "price": { "small": 229, "medium": 339, "large": 429 }, "images": ["https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600", "https://images.unsplash.com/photo-1545247181-516773cae754?w=600", "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600", "https://images.unsplash.com/photo-1626777553635-be0d0d63cef7?w=600"] },
+  { "restaurantName": "Spice Route", "sellerName": "Kavita Rao", "name": "Mutton Rogan Josh", "category": "Main Course", "foodType": "Non-Veg", "description": "Slow-cooked mutton in an aromatic Kashmiri spice gravy.", "price": { "small": 279, "medium": 399, "large": 489 }, "images": ["https://images.unsplash.com/photo-1545247181-516773cae754?w=600", "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600", "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=600", "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600"] },
+  { "restaurantName": "Spice Route", "sellerName": "Kavita Rao", "name": "Chicken Biryani", "category": "Biryani", "foodType": "Non-Veg", "description": "Fragrant basmati rice layered with spiced chicken.", "price": { "small": 199, "medium": 299, "large": 389 }, "images": ["https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=600", "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600", "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600", "https://images.unsplash.com/photo-1545247181-516773cae754?w=600"] },
+  { "restaurantName": "Spice Route", "sellerName": "Kavita Rao", "name": "Veg Dum Biryani", "category": "Biryani", "foodType": "Veg", "description": "Aromatic basmati rice with mixed vegetables and spices.", "price": { "small": 169, "medium": 259, "large": 329 }, "images": ["https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600", "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=600", "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600", "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600"] },
+  { "restaurantName": "Tandoor Nights", "sellerName": "Rajesh Malhotra", "name": "Paneer Tikka", "category": "Starters", "foodType": "Veg", "description": "Smoky grilled paneer marinated in spiced yogurt.", "price": { "small": 179, "medium": 269, "large": 349 }, "images": ["https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=600", "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600", "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600", "https://images.unsplash.com/photo-1548369937-47519962c11a?w=600"] },
+  { "restaurantName": "Tandoor Nights", "sellerName": "Rajesh Malhotra", "name": "Veg Seekh Kebab", "category": "Starters", "foodType": "Veg", "description": "Spiced mixed-vegetable skewers grilled to perfection.", "price": { "small": 159, "medium": 239, "large": 309 }, "images": ["https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600", "https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=600", "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600", "https://images.unsplash.com/photo-1548369937-47519962c11a?w=600"] },
+  { "restaurantName": "Tandoor Nights", "sellerName": "Rajesh Malhotra", "name": "Chicken Tandoori", "category": "Starters", "foodType": "Non-Veg", "description": "Char-grilled chicken marinated in tandoori spices.", "price": { "small": 219, "medium": 339, "large": 429 }, "images": ["https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600", "https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=600", "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600", "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600"] },
+  { "restaurantName": "Tandoor Nights", "sellerName": "Rajesh Malhotra", "name": "Fish Amritsari", "category": "Starters", "foodType": "Non-Veg", "description": "Crispy fried fish coated in spiced gram flour batter.", "price": { "small": 229, "medium": 349, "large": 439 }, "images": ["https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600", "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600", "https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=600", "https://images.unsplash.com/photo-1545247181-516773cae754?w=600"] },
+  { "restaurantName": "Wok This Way", "sellerName": "Meera Chen", "name": "Veg Hakka Noodles", "category": "Chinese", "foodType": "Veg", "description": "Stir-fried noodles tossed with mixed vegetables.", "price": { "small": 139, "medium": 219, "large": 279 }, "images": ["https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600", "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600", "https://images.unsplash.com/photo-1585238341710-4d3f8e0a3f3c?w=600", "https://images.unsplash.com/photo-1552611052-33e04de081de?w=600"] },
+  { "restaurantName": "Wok This Way", "sellerName": "Meera Chen", "name": "Veg Manchurian", "category": "Chinese", "foodType": "Veg", "description": "Crispy veg balls tossed in a tangy Indo-Chinese sauce.", "price": { "small": 149, "medium": 229, "large": 289 }, "images": ["https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600", "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600", "https://images.unsplash.com/photo-1552611052-33e04de081de?w=600", "https://images.unsplash.com/photo-1585238341710-4d3f8e0a3f3c?w=600"] },
+  { "restaurantName": "Wok This Way", "sellerName": "Meera Chen", "name": "Chicken Hakka Noodles", "category": "Chinese", "foodType": "Non-Veg", "description": "Stir-fried noodles with shredded chicken and veggies.", "price": { "small": 169, "medium": 259, "large": 329 }, "images": ["https://images.unsplash.com/photo-1585238341710-4d3f8e0a3f3c?w=600", "https://images.unsplash.com/photo-1552611052-33e04de081de?w=600", "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600", "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600"] },
+  { "restaurantName": "Wok This Way", "sellerName": "Meera Chen", "name": "Chilli Chicken", "category": "Chinese", "foodType": "Non-Veg", "description": "Crispy chicken tossed in a spicy Indo-Chinese sauce.", "price": { "small": 189, "medium": 289, "large": 359 }, "images": ["https://images.unsplash.com/photo-1552611052-33e04de081de?w=600", "https://images.unsplash.com/photo-1585238341710-4d3f8e0a3f3c?w=600", "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600", "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600"] },
+  { "restaurantName": "Sweet Corner", "sellerName": "Anjali Gupta", "name": "Panna Cotta", "category": "Desserts", "foodType": "Veg", "description": "Silky vanilla panna cotta with strawberry compote.", "price": { "small": 129, "medium": 179, "large": 229 }, "images": ["https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600", "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600", "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600", "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600"] },
+  { "restaurantName": "Sweet Corner", "sellerName": "Anjali Gupta", "name": "Chocolate Brownie", "category": "Desserts", "foodType": "Veg", "description": "Fudgy chocolate brownie served warm with a molten center.", "price": { "small": 99, "medium": 149, "large": 199 }, "images": ["https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600", "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600", "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600", "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600"] },
+  { "restaurantName": "Sweet Corner", "sellerName": "Anjali Gupta", "name": "Tiramisu", "category": "Desserts", "foodType": "Veg", "description": "Classic Italian layered coffee and mascarpone dessert.", "price": { "small": 139, "medium": 199, "large": 259 }, "images": ["https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600", "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600", "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600", "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600"] },
+  { "restaurantName": "Sweet Corner", "sellerName": "Anjali Gupta", "name": "Red Velvet Cake Slice", "category": "Desserts", "foodType": "Veg", "description": "Moist red velvet cake with cream cheese frosting.", "price": { "small": 119, "medium": 169, "large": 219 }, "images": ["https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600", "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600", "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600", "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"] },
+  { "restaurantName": "Spice Route", "sellerName": "Kavita Rao", "name": "Chicken Kadai", "category": "Main Course", "foodType": "Non-Veg", "description": "Chicken cooked with capsicum in a spiced kadai masala.", "price": { "small": 219, "medium": 329, "large": 419 }, "images": ["https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=600", "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600", "https://images.unsplash.com/photo-1545247181-516773cae754?w=600", "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600"] },
+  { "restaurantName": "Sunil Sharma's Kitchen", "sellerName": "Sunil Sharma", "name": "Veg Manchurian Pasta Fusion", "category": "Pasta", "foodType": "Veg", "description": "A fun fusion of pasta tossed in Indo-Chinese Manchurian sauce.", "price": { "small": 169, "medium": 259, "large": 329 }, "images": ["https://images.unsplash.com/photo-1608219994488-cc0269dfef3b?w=600", "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600", "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600", "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=600"] }
 ]

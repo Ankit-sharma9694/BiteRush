@@ -35,6 +35,11 @@ const AdminDashboard = () => {
     setShowNewForm(false);
     setActiveTab("listings");
   };
+const handleDeleteListing = async (id) => {
+  const res = await fetch(`/api/listings/${id}`, { method: "DELETE" });
+  if (!res.ok) throw new Error("Delete failed");
+  setListings(prev => prev.filter(l => l._id !== id)); // update UI state
+};
 
   const NAV = [
     { key: "listings", label: "Listings", icon: "🍕" },
@@ -101,10 +106,11 @@ const AdminDashboard = () => {
           ) : (
             <>
               {activeTab === "listings" && !showNewForm && (
-                <ListingsTab listings={listings} onNew={() => setShowNewForm(true)} />
+                <ListingsTab listings={listings} onNew={() => setShowNewForm(true)} onDelete={handleDeleteListing} />
               )}
               {activeTab === "listings" && showNewForm && (
-                <NewListingForm onSave={handleListingSaved} onCancel={() => setShowNewForm(false)} />
+                <NewListingForm onSave={handleListingSaved} 
+                onCancel={() => setShowNewForm(false)} />
               )}
            
               {activeTab === "ratings"  && <RatingsTab  listings={listings} />}

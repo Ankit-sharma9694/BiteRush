@@ -7,11 +7,6 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import StoreProvider from "@/store/StoreProvider";
 import { AuthProvider } from "@/store/AuthContext";
-
-
-
-
-
 export const metadata = {
   title: "PizaViza — wood-fired, ordered online",
   description: "Order pizza, burgers and more from PizaViza.",

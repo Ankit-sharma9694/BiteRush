@@ -1,5 +1,7 @@
 "use client";
 import React, { createContext, useState, useEffect } from "react";
+import varifyUserToken from "@/lib/auth/jwt";
+
 
 export const AuthContext = createContext();
 

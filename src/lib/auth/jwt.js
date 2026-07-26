@@ -26,7 +26,7 @@ export function verifyAdminToken(token) {
     return null;
   }
 }
-export function verifyAuthToken(token) {
+export function verifyUserToken(token) {
   if (!JWT_SECRET) {
     throw new Error("JWT_SECRET is not set. Add it to your .env file.");
   }

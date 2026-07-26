@@ -46,7 +46,6 @@ export async function GET(req) {
   try {
     const { searchParams } = new URL(req.url);
     const username = searchParams.get("username");
-
     if (!username) {
       return NextResponse.json(
         { success: false, message: "Username is required." },

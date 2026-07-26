@@ -85,3 +85,21 @@ export async function POST(request, { params }) {
     );
   }
 }
+export async function DELETE(request, { params }) {
+  try {
+    const { id } = params;
+
+    await connectDB();
+
+    const deleted = await Listing.findByIdAndDelete(id);
+
+    if (!deleted) {
+      return NextResponse.json({ error: "Listing not found" }, { status: 404 });
+    }
+
+    return NextResponse.json({ success: true, id }, { status: 200 });
+  } catch (err) {
+    console.error("Error deleting listing:", err);
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
+  }
+}

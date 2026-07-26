@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/connect";
-import pizzadata from "@/models/pizzadata";
+import NewListing from "@/models/NewListing";
 
 /**
  * One-off helper for loading menu data into MongoDB. POST an array of menu
@@ -11,7 +11,7 @@ export async function POST(req) {
     
     const menuData = await req.json();
     await connectDB();
-    const inserted = await pizzadata.insertMany(menuData);
+    const inserted = await NewListing.insertMany(menuData);
     return NextResponse.json({ success: true, count: inserted.length });
   } catch (error) {
     console.error("[menu/seed] error:", error);

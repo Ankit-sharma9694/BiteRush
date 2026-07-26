@@ -22,8 +22,13 @@ const ListingSchema = new mongoose.Schema(
         message: "At least one image is required.",
       },
     },
-    rating:      { type: Number, default: 0 },
-    reviewCount: { type: Number, default: 0 },
+    rating: [
+      {
+        username: { type: String, required: true },
+        stars:    { type: Number, required: true, min: 1, max: 5 },
+        review:   { type: String },
+      },
+    ],
   },
   { timestamps: true }
 );
