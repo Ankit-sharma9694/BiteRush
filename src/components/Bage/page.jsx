@@ -1,15 +1,22 @@
 const Badge = ({ type }) => {
-  const map = {
-    Veg:       "bg-emerald-500/10 text-emerald-400",
-    "Non-Veg": "bg-tomato/10 text-red-400",
-    Vegan:     "bg-emerald-600/10 text-emerald-300",
-    paid:      "bg-mozzarella/10 text-mozzarella",
-    pending:   "bg-flour/10 text-flour-dim",
-    failed:    "bg-tomato/10 text-red-400",
-  };
+  const isVeg = (type || "").toLowerCase().replace(/[\s-]/g, "") === "veg";
+
   return (
-    <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide ${map[type] ?? "bg-flour/10 text-flour-dim"}`}>
-      {type}
+    <span className="inline-flex items-center gap-1.5 text-[10px] font-medium">
+      <span
+        className={`w-3 h-3 flex items-center justify-center rounded-sm border ${
+          isVeg ? "border-emerald-500" : "border-tomato"
+        }`}
+      >
+        <span
+          className={`w-1.5 h-1.5 rounded-full ${
+            isVeg ? "bg-emerald-500" : "bg-tomato"
+          }`}
+        />
+      </span>
+      <span className={isVeg ? "text-emerald-500" : "text-tomato"}>
+        {isVeg ? "Veg" : "Non-Veg"}
+      </span>
     </span>
   );
 };

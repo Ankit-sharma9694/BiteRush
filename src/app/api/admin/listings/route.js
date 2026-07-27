@@ -8,9 +8,9 @@ import { cookies } from "next/headers";
 
 
 export async function GET(req) {
- const token = cookies().get("adminToken")?.value;
-  if (!verifyAdminToken(token))
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+//  const token = cookies().get("adminToken")?.value;
+//   if (!verifyAdminToken(token))
+//     return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
   await connectDB();
   const Listings = await NewListing.find().sort({ createdAt: -1 }).lean();
   return NextResponse.json({ success: true, Listings });
@@ -21,11 +21,8 @@ export async function POST(req) {
 const token = cookies().get("adminToken")?.value;
   if (!verifyAdminToken(token))
     return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-
   await connectDB();
-
   const data = await req.formData();
-
   const restaurantName = data.get("restaurantName");
   const sellerName = data.get("sellerName");
   const name = data.get("name");

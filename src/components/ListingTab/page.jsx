@@ -3,6 +3,13 @@ import Badge from "../Bage/page";
 import StatCard from "../StatCard/page";
 import { useState } from "react";
 
+// rating on each listing is an array: [{ username, stars, review }]
+const getAvgRating = (ratingArr) => {
+  if (!Array.isArray(ratingArr) || ratingArr.length === 0) return 0;
+  const sum = ratingArr.reduce((s, r) => s + (r?.stars || 0), 0);
+  return Math.round((sum / ratingArr.length) * 10) / 10;
+};
+
 const ListingsTab = ({ listings = [], onNew, onDelete }) => {
   const [lightbox, setLightbox] = useState(null); // { images, index }
   const [deletingId, setDeletingId] = useState(null); // tracks row being deleted (for spinner/disable)
@@ -123,7 +130,8 @@ const ListingsTab = ({ listings = [], onNew, onDelete }) => {
                     <td className="px-3 py-3 font-mono text-xs text-flour-dim">{l.price?.small  ? `₹${l.price.small}`  : "—"}</td>
                     <td className="px-3 py-3 font-mono text-xs text-flour-dim">{l.price?.medium ? `₹${l.price.medium}` : "—"}</td>
                     <td className="px-3 py-3 font-mono text-xs text-flour">  {l.price?.large  ? `₹${l.price.large}`  : "—"}</td>
-                    <td className="px-3 py-3"><Stars value={l.rating ?? 0} /></td>
+                    {/* FIXED: rating is an array of {username, stars, review} — pass the average, not the array */}
+                    <td className="px-3 py-3"><Stars value={getAvgRating(l.rating)} /></td>
                     <td className="px-3 py-3">
                       <button
                         onClick={() => handleDelete(l)}

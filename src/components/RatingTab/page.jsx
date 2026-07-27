@@ -1,60 +1,50 @@
-import Stars from "../Stars/page";
-import StatCard from "../StatCard/page";
 import { useState } from "react";
+import Stars from "../Stars/page";
 
 const RatingsTab = ({ listings = [] }) => {
-  const [lightbox, setLightbox] = useState(null);
+  const [expandedId, setExpandedId] = useState(null);
 
-  const rated        = listings.filter(l => l?.rating);
-  const avgRating    = rated.length ? (rated.reduce((s, l) => s + l.rating, 0) / rated.length).toFixed(1) : "—";
-  const totalReviews = listings.reduce((s, l) => s + (l?.reviewCount ?? 0), 0);
-  const fiveStar     = listings.filter(l => Math.round(l?.rating) === 5).length;
-  const lowStar      = listings.filter(l => l?.rating && l.rating <= 2).length;
+  const withRatings = listings
+    .filter(l => l && l.rating?.length > 0)
+    .map(l => ({
+      ...l,
+      avgStars:
+        Math.round(
+          (l.rating.reduce((s, r) => s + r.stars, 0) / l.rating.length) * 10
+        ) / 10,
+      reviewCount: l.rating.length,
+    }))
+    .sort((a, b) => b.reviewCount - a.reviewCount);
+
+  const overallAvg = withRatings.length
+    ? Math.round(
+        (withRatings.reduce((s, l) => s + l.avgStars, 0) / withRatings.length) * 10
+      ) / 10
+    : 0;
+
+  const totalReviews = withRatings.reduce((s, l) => s + l.reviewCount, 0);
 
   return (
     <div>
-      {/* Lightbox */}
-      {lightbox && (
-        <div
-          className="fixed inset-0 bg-black/80 z-50 flex flex-col items-center justify-center gap-4"
-          onClick={() => setLightbox(null)}
-        >
-          <div className="relative" onClick={e => e.stopPropagation()}>
-            <button
-              onClick={() => setLightbox(null)}
-              className="absolute -top-8 right-0 text-flour text-xl font-bold hover:opacity-70"
-            >
-              ✕
-            </button>
-            <img
-              src={lightbox.images[lightbox.index]}
-              alt="Product"
-              className="max-w-[500px] max-h-[400px] rounded-lg object-contain bg-char"
-            />
-            {lightbox.images.length > 1 && (
-              <div className="flex gap-2 mt-3 justify-center flex-wrap">
-                {lightbox.images.map((src, i) => (
-                  <img
-                    key={i}
-                    src={src}
-                    alt=""
-                    onClick={() => setLightbox(prev => ({ ...prev, index: i }))}
-                    className={`w-14 h-14 rounded object-cover cursor-pointer border-2 transition-all ${
-                      i === lightbox.index ? "border-tomato opacity-100" : "border-transparent opacity-50"
-                    }`}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+      <div className="grid grid-cols-3 gap-3 mb-5">
+        <div className="bg-char border border-flour/10 rounded-ticket p-4">
+          <p className="text-[10px] uppercase tracking-widest text-flour-dim mb-1">
+            Rated Products
+          </p>
+          <p className="font-mono text-2xl font-bold text-flour">{withRatings.length}</p>
         </div>
-      )}
-
-      <div className="grid grid-cols-4 gap-3 mb-5">
-        <StatCard label="Overall Avg"   value={`${avgRating} ★`} accent="gold" />
-        <StatCard label="Total Reviews" value={totalReviews} />
-        <StatCard label="5★ Products"   value={fiveStar} accent="tomato" />
-        <StatCard label="Low Rated"     value={lowStar} />
+        <div className="bg-char border border-flour/10 rounded-ticket p-4">
+          <p className="text-[10px] uppercase tracking-widest text-flour-dim mb-1">
+            Total Reviews
+          </p>
+          <p className="font-mono text-2xl font-bold text-tomato">{totalReviews}</p>
+        </div>
+        <div className="bg-char border border-flour/10 rounded-ticket p-4">
+          <p className="text-[10px] uppercase tracking-widest text-flour-dim mb-1">
+            Overall Avg
+          </p>
+          <p className="font-mono text-2xl font-bold text-mozzarella">{overallAvg}</p>
+        </div>
       </div>
 
       <div className="bg-char border border-flour/10 rounded-ticket overflow-hidden">
@@ -62,43 +52,61 @@ const RatingsTab = ({ listings = [] }) => {
           <span className="text-sm font-semibold text-flour">Product Ratings</span>
         </div>
 
-        {listings.length === 0 ? (
-          <p className="px-4 py-8 text-center text-xs text-flour-dim">No ratings yet.</p>
+        {withRatings.length === 0 ? (
+          <p className="px-4 py-8 text-center text-xs text-flour-dim">
+            No ratings yet.
+          </p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse">
-              <thead>
-                <tr className="border-b border-flour/10">
-                  {["Image", "Product", "Restaurant", "Rating", "Reviews"].map(h => (
-                    <th key={h} className="px-3 py-2.5 text-left text-[10px] uppercase tracking-widest text-flour-dim font-medium">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {listings.filter(Boolean).map((l, i) => (
-                  <tr key={l._id ?? i} className="border-b border-flour/10 hover:bg-flour/[0.02] transition-colors">
-                    <td className="px-3 py-2">
-                      {l.images?.length > 0 ? (
-                        <button
-                          onClick={() => setLightbox({ images: l.images, index: 0 })}
-                          className="w-10 h-10 rounded overflow-hidden block border border-flour/10 hover:border-tomato/50 transition-colors"
-                        >
-                          <img src={l.images[0]} alt={l.name} className="w-full h-full object-cover" />
-                        </button>
-                      ) : (
-                        <div className="w-10 h-10 rounded bg-flour/5 flex items-center justify-center text-flour-dim text-[10px]">—</div>
-                      )}
-                    </td>
-                    <td className="px-3 py-3 text-sm text-flour font-medium">{l.name}</td>
-                    <td className="px-3 py-3">
-                      <span className="text-[10px] bg-mozzarella/8 text-mozzarella border border-mozzarella/20 rounded-full px-2 py-0.5">{l.restaurantName}</span>
-                    </td>
-                    <td className="px-3 py-3"><Stars value={l.rating ?? 0} /></td>
-                    <td className="px-3 py-3 text-xs text-flour-dim">{l.reviewCount ?? 0} reviews</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="divide-y divide-flour/10">
+            {withRatings.map(l => (
+              <div key={l._id}>
+                <button
+                  onClick={() =>
+                    setExpandedId(prev => (prev === l._id ? null : l._id))
+                  }
+                  className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-flour/[0.02] transition-colors"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm text-flour font-medium truncate">{l.name}</p>
+                    <span className="text-[10px] bg-mozzarella/8 text-mozzarella border border-mozzarella/20 rounded-full px-2 py-0.5">
+                      {l.restaurantName}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-4 flex-shrink-0">
+                    <Stars value={l.avgStars} />
+                    <span className="text-[11px] text-flour-dim">
+                      {l.reviewCount} review{l.reviewCount !== 1 ? "s" : ""}
+                    </span>
+                    <span className="text-flour-dim text-xs">
+                      {expandedId === l._id ? "▲" : "▼"}
+                    </span>
+                  </div>
+                </button>
+
+                {expandedId === l._id && (
+                  <div className="bg-char-deep/40 px-4 py-3 space-y-3">
+                    {l.rating.map((r, i) => (
+                      <div
+                        key={i}
+                        className="border border-flour/10 rounded-ticket p-3"
+                      >
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-xs font-semibold text-flour">
+                            {r.username}
+                          </span>
+                          <Stars value={r.stars} />
+                        </div>
+                        {r.review && (
+                          <p className="text-[11px] text-flour-dim leading-relaxed">
+                            {r.review}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         )}
       </div>
