@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/connect";
-import pizzadata from "@/models/pizzadata";
+import NewListing from "@/models/NewListing";
 
 export async function DELETE() {
   try {
     await connectDB();
 
-    const result = await pizzadata.deleteMany({});
+    const result = await NewListing.deleteMany({});
 
     return NextResponse.json({
       success: true,
